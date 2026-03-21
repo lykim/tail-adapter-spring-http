@@ -37,7 +37,7 @@ public final class LoginController {
             m.organizationId().value().toString(),
             m.organizationType().name(),
             m.role().name(),
-            m.permissions().stream().map(Enum::name).collect(Collectors.toSet())
+            m.permissions().stream().map(p -> p.value()).collect(Collectors.toSet())
         ))
         .toList();
 

@@ -2,7 +2,10 @@ package com.platform.tail.adapter.http.spring.organization;
 
 import java.util.List;
 
-public record ViewOrganizationsHttpResponse(List<OrganizationDto> organizations) {
+public record ViewOrganizationsHttpResponse(
+    List<OrganizationDto> items,
+    PageMetadata page
+) {
 
   public record OrganizationDto(
       String id,
@@ -11,6 +14,16 @@ public record ViewOrganizationsHttpResponse(List<OrganizationDto> organizations)
       String name,
       String code,
       String status
+  ) {
+  }
+
+  public record PageMetadata(
+      int page,
+      int size,
+      long totalItems,
+      int totalPages,
+      boolean hasNext,
+      boolean hasPrevious
   ) {
   }
 }
