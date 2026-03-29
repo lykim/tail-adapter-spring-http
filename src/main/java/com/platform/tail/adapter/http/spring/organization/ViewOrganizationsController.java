@@ -72,7 +72,11 @@ public final class ViewOrganizationsController {
         pageResult.hasPrevious()
     );
 
-    return ResponseEntity.ok(new ViewOrganizationsHttpResponse(dtos, pageMeta));
+    List<String> allowedTypes = result.allowedTypes().stream()
+        .map(OrganizationType::name)
+        .toList();
+
+    return ResponseEntity.ok(new ViewOrganizationsHttpResponse(dtos, pageMeta, allowedTypes));
   }
 
   private OrganizationFilter buildFilter(String search, String type, String status, String parentId) {

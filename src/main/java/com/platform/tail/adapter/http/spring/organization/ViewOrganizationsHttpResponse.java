@@ -4,7 +4,8 @@ import java.util.List;
 
 public record ViewOrganizationsHttpResponse(
     List<OrganizationDto> items,
-    PageMetadata page
+    PageMetadata page,
+    List<String> allowedTypes
 ) {
 
   public record OrganizationDto(
